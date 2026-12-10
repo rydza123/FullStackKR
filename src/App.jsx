@@ -55,30 +55,37 @@ const App = () => {
   const [votes, setVotes] = useState(Array(anecdotes.length).fill(0))
 
   const showRandomAnecdote = () => {
-    let next = selected
-
-    while (anecdotes.length > 1 && next === selected) {
-      next = Math.floor(Math.random() * anecdotes.length)
+    if (anecdotes.length === 1) {
+      return
     }
 
-    setSelected(next)
+    setSelected((current) => {
+      let next = current
+      while (next === current) {
+        next = Math.floor(Math.random() * anecdotes.length)
+      }
+      return next
+    })
   }
 
   const voteForAnecdote = () => {
-    const updatedVotes = [...votes]
-    updatedVotes[selected] += 1
-    setVotes(updatedVotes)
+    setVotes((currentVotes) => {
+      const updatedVotes = [...currentVotes]
+      updatedVotes[selected] += 1
+      return updatedVotes
+    })
   }
 
-  const mostVotes = votes.indexOf(Math.max(...votes))
+  const highestVoteCount = Math.max(...votes)
+  const mostVotedAnecdote = votes.indexOf(highestVoteCount)
 
   return (
     <main>
       <section>
         <h1>give feedback</h1>
-        <Button onClick={() => setGood(good + 1)} text="good" />
-        <Button onClick={() => setNeutral(neutral + 1)} text="neutral" />
-        <Button onClick={() => setBad(bad + 1)} text="bad" />
+        <Button onClick={() => setGood((current) => current + 1)} text="good" />
+        <Button onClick={() => setNeutral((current) => current + 1)} text="neutral" />
+        <Button onClick={() => setBad((current) => current + 1)} text="bad" />
 
         <h1>statistics</h1>
         <Statistics good={good} neutral={neutral} bad={bad} />
@@ -92,12 +99,12 @@ const App = () => {
         <Button onClick={showRandomAnecdote} text="next anecdote" />
 
         <h1>Anecdote with most votes</h1>
-        {votes[mostVotes] === 0 ? (
+        {highestVoteCount === 0 ? (
           <p>No votes yet</p>
         ) : (
           <>
-            <p>{anecdotes[mostVotes]}</p>
-            <p>has {votes[mostVotes]} votes</p>
+            <p>{anecdotes[mostVotedAnecdote]}</p>
+            <p>has {highestVoteCount} votes</p>
           </>
         )}
       </section>
