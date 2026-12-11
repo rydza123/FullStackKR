@@ -1,0 +1,196 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Pull and rebase GitHub changes",
+			"type": "shell",
+			"command": "git.exe",
+			"args": [
+				"-C",
+				"C:\\Users\\rydzewskik\\Desktop\\part1",
+				"pull",
+				"--rebase",
+				"origin",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Push rebased commit to GitHub",
+			"type": "shell",
+			"command": "git.exe",
+			"args": [
+				"-C",
+				"C:\\Users\\rydzewskik\\Desktop\\part1",
+				"push",
+				"origin",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify GitHub push",
+			"type": "shell",
+			"command": "git.exe",
+			"args": [
+				"-C",
+				"C:\\Users\\rydzewskik\\Desktop\\part1",
+				"status",
+				"--short",
+				"--branch"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Extract prior issue feedback",
+			"type": "shell",
+			"command": "powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-Command",
+				"$base='C:\\Users\\rydzewskik\\AppData\\Roaming\\Code\\User\\workspaceStorage\\7e6a421376829a768a6c6ad8eb69e028\\GitHub.copilot-chat\\chat-session-resources\\95c0f741-bdf2-4943-b346-2041173295d9'; Get-ChildItem $base -Filter content.txt -Recurse | Where-Object { $_.FullName -match 'call_(s7lEF|tazb4|1qCiQ|kedQU)' } | ForEach-Object { \"`n===== $($_.FullName) =====\"; Select-String -Path $_.FullName -Pattern 'Informacja zwrotna|Wynik części praktycznej|Ocena:|Do powtórki|niespełniona|Suma:|Weryfikacja' | Select-Object -First 100 | ForEach-Object { $_.Line } }"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build Part 1 exercises",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"C:\\Users\\rydzewskik\\Desktop\\part1\\node_modules\\vite\\bin\\vite.js",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Install dependencies",
+			"type": "shell",
+			"command": "npm.cmd",
+			"args": [
+				"install"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Build Part 1 exercises",
+			"type": "shell",
+			"command": "node.exe",
+			"args": [
+				"C:\\Users\\rydzewskik\\Desktop\\part1\\node_modules\\vite\\bin\\vite.js",
+				"build"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check Git status",
+			"type": "shell",
+			"command": "git.exe",
+			"args": [
+				"-C",
+				"C:\\Users\\rydzewskik\\Desktop\\part1",
+				"status",
+				"--short",
+				"--branch"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Stage improved exercise files",
+			"type": "shell",
+			"command": "git.exe",
+			"args": [
+				"-C",
+				"C:\\Users\\rydzewskik\\Desktop\\part1",
+				"add",
+				"--",
+				".gitignore",
+				"package.json",
+				"package-lock.json",
+				"src/App.jsx",
+				"index.html",
+				"src/main.jsx"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Commit improved exercise implementation",
+			"type": "shell",
+			"command": "git.exe",
+			"args": [
+				"-C",
+				"C:\\Users\\rydzewskik\\Desktop\\part1",
+				"commit",
+				"-m",
+				"Improve Part 1 exercises state handling"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Push improved exercise implementation",
+			"type": "shell",
+			"command": "git.exe",
+			"args": [
+				"-C",
+				"C:\\Users\\rydzewskik\\Desktop\\part1",
+				"push",
+				"origin",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Pull latest GitHub changes",
+			"type": "shell",
+			"command": "git.exe",
+			"args": [
+				"-C",
+				"C:\\Users\\rydzewskik\\Desktop\\part1",
+				"pull",
+				"--ff-only",
+				"origin",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Push changes to GitHub",
+			"type": "shell",
+			"command": "git.exe",
+			"args": [
+				"-C",
+				"C:\\Users\\rydzewskik\\Desktop\\part1",
+				"status",
+				"--short",
+				"--branch"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Push branch to GitHub",
+			"type": "shell",
+			"command": "git.exe",
+			"args": [
+				"-C",
+				"C:\\Users\\rydzewskik\\Desktop\\part1",
+				"push",
+				"origin",
+				"main"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}
